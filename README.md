@@ -92,7 +92,7 @@ A hidden service menu is built into the main category screen (`MENU_CATEGORIE`) 
      #include <User_Setups/Setup25_TTGO_T_Display.h>
      ```
 4. **Upload**:
-   * Open `TTGO_Astrobond.ino` in Arduino IDE.
+   * Open `TTGO-T-Display-X30-game-console.ino` in Arduino IDE.
    * Select **ESP32 Dev Module** as your board.
    * Compile and upload.
 
