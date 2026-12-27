@@ -2,7 +2,7 @@
 #include <esp_wifi.h>
 
 // ============================================================================
-// MODULE MULTIJOUEUR WI-FI ESP-NOW (ASTROBOND V 3.60 - SALON 10 CONSOLES)
+// MODULE MULTIJOUEUR WI-FI ESP-NOW (ASTROBOND V 3.71 - SALON 10 CONSOLES)
 // Compatible croisé 100% : TTGO Classique <-> T-Display-S3 <-> Freenove S3
 // ============================================================================
 
@@ -537,7 +537,7 @@ gPrec = curG;
 dPrec = curD;
 }
 // ============================================================================
-// JEUX 1 & 2 : PONG DUEL & ARKANOID VS
+// JEUX 1 & 2 : PONG DUEL & ARKANOID VS (Match en 3 points)
 // ============================================================================
 void engagerBalleMulti(int versCamp) {
 float diffW = RAQ_MULTI_W - mRaqLargeur;
@@ -685,7 +685,7 @@ mRaqClientX = constrain(mRaqClientX + delta, 2.0f, GAME_W - mRaqLargeur - 2.0f);
 }
 }
 }
-uint8_t scoreCible = modeArkanoid ? 5 : 7;
+uint8_t scoreCible = 3;
 if (mBalleY > GAME_H + 4) {
 mScoreClient++;
 sonBuffer = 4;
@@ -735,7 +735,7 @@ envoyerPaquetMulti(inp);
 }
 int monScore = estHote ? mScoreHote : mScoreClient;
 int scoreAdv = estHote ? mScoreClient : mScoreHote;
-uint8_t cible = modeArkanoid ? 5 : 7;
+uint8_t cible = 3;
 spr.setTextSize(1);
 spr.setCursor(4, 7);
 spr.setTextColor(TFT_CYAN); spr.print(monScore);
@@ -834,7 +834,7 @@ void boucleArkanoidMulti() {
 executerBoucleJeuMulti(true);
 }
 // ============================================================================
-// JEU 3 : SNAKE TRON DUEL (Match en 5 points, [G] Gauche / [D] Droite)
+// JEU 3 : SNAKE TRON DUEL (Match en 3 points, [G] Gauche / [D] Droite)
 // ============================================================================
 void initMancheSnakeTron() {
 memset(tronGrille, 0, sizeof(tronGrille));
@@ -965,11 +965,11 @@ sonTronBuffer = 4;
 if (crashH && crashC) tronResultatManche = 3;
 else if (crashH) { mScoreClient++; tronResultatManche = 2; }
 else { mScoreHote++; tronResultatManche = 1; }
-if (mScoreHote >= 5) {
+if (mScoreHote >= 3) {
 mFinPartie = 1;
 initVerrouFinMulti();
 jouerMelodieVictoire();
-} else if (mScoreClient >= 5) {
+} else if (mScoreClient >= 3) {
 mFinPartie = 2;
 initVerrouFinMulti();
 jouerSonGameOver();
@@ -1016,7 +1016,7 @@ spr.setCursor(4, 7);
 spr.setTextColor(TFT_CYAN); spr.print(monScore);
 spr.setTextColor(TFT_WHITE); spr.print("-");
 spr.setTextColor(TFT_RED); spr.print(scoreAdv);
-spr.setTextColor(COL_GREY); spr.print(" /5");
+spr.setTextColor(COL_GREY); spr.print(" /3");
 spr.drawRect(TRON_OX - 1, TRON_OY - 1, TRON_COLS * TRON_CELL + 2, TRON_ROWS * TRON_CELL + 2, COL_GREY);
 uint8_t monId = estHote ? 1 : 2;
 for (int r = 0; r < TRON_ROWS; r++) {
@@ -1423,26 +1423,24 @@ int ssMultiCircuit = 0;
 uint8_t ssMultiEtatMatch = 0;
 bool ssMultiClientBtnG = false;
 bool ssMultiClientBtnD = false;
-
 void initCourseSuperSprintMulti(int circuit) {
-  ssMultiCircuit = circuit % 3;
-  construireCircuitSs(ssMultiCircuit);
-  float centreY = getWpYSs(0);
-  ssCars[0].y = centreY - 5.0f;
-  ssCars[1].x = ssCars[0].x;
-  ssCars[1].y = centreY + 5.0f;
-  ssCars[1].angle = ssCars[0].angle;
-  ssCars[0].couleur = TFT_CYAN;
-  ssCars[1].couleur = TFT_YELLOW;
-  ssCars[0].vitMax = 2.40f;
-  ssCars[1].vitMax = 2.40f;
-  ssCars[0].grip = 0.115f;
-  ssCars[1].grip = 0.115f;
-  ssMultiEtatMatch = 0;
-  ssMultiClientBtnG = false;
-  ssMultiClientBtnD = false;
+ssMultiCircuit = circuit % 3;
+construireCircuitSs(ssMultiCircuit);
+float centreY = getWpYSs(0);
+ssCars[0].y = centreY - 5.0f;
+ssCars[1].x = ssCars[0].x;
+ssCars[1].y = centreY + 5.0f;
+ssCars[1].angle = ssCars[0].angle;
+ssCars[0].couleur = TFT_CYAN;
+ssCars[1].couleur = TFT_YELLOW;
+ssCars[0].vitMax = 2.40f;
+ssCars[1].vitMax = 2.40f;
+ssCars[0].grip = 0.115f;
+ssCars[1].grip = 0.115f;
+ssMultiEtatMatch = 0;
+ssMultiClientBtnG = false;
+ssMultiClientBtnD = false;
 }
-
 void resetSuperSprintMulti() {
 ssMultiCircuit = 0;
 dernierEnvoiJeuMs = 0;
