@@ -1,4 +1,4 @@
-# 🚀 Astrobond 2026 (V 3.70)
+# 🚀 Astrobond 2026 (V 3.71)
 
 **30-in-1 Retro Handheld Console** (25 single-player games + 5 wireless ESP-NOW multiplayer games) designed for the **T-Display ESP32 1,14 inches** board (135×240 px TFT screen).
 
