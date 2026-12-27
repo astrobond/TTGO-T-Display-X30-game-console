@@ -50,7 +50,7 @@ Preferences preferences;
 #define COL_PURPLE  0xFB9B
 #define COL_DARKBG  0x0841
 
-const char* VERSION = "V 3.70";
+const char* VERSION = "V 3.71";
 
 const int GAME_W = 135;
 const int GAME_H = 240;
